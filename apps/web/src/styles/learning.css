@@ -1,0 +1,273 @@
+/*
+ * Learning components: trade-off tags, prediction input, cause breakdown, narrative
+ * transition (DESIGN_SYSTEM.md §29).
+ */
+
+/* ─── Trade-off tags ────────────────────────────────────────────────────── */
+
+.gu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Neutral on purpose: no option may look "right" or "wrong" */
+.gu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-3);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* ─── Prediction input ──────────────────────────────────────────────────── */
+
+.gu-predict {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.gu-predict__head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.gu-predict__metric {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gu-predict__legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.gu-predict__skip {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gu-segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.gu-segment {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.gu-segment + .gu-segment {
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.gu-segment__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gu-segment__face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-2);
+  background: var(--color-surface);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color var(--motion-standard) ease;
+}
+
+.gu-segment:hover .gu-segment__face {
+  background: var(--color-surface-subtle);
+}
+
+/* Selected: filled, bold, with a check, so it never depends on colour alone */
+.gu-segment.is-selected .gu-segment__face {
+  background: var(--color-brand-strong);
+  color: var(--color-on-brand);
+  font-weight: 700;
+}
+
+/* The focus ring sits inside the control so the group's rounded clip does not hide it */
+.gu-segment__input:focus-visible + .gu-segment__face {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: calc(-1 * var(--focus-ring-width) - 1px);
+}
+
+.gu-segment.is-selected .gu-segment__input:focus-visible + .gu-segment__face {
+  outline-color: var(--color-on-brand);
+}
+
+/* ─── Cause breakdown ───────────────────────────────────────────────────── */
+
+.gu-cause {
+  display: grid;
+  gap: var(--space-3);
+  /* Rows lay out by the card's own width, not the screen's */
+  container-type: inline-size;
+}
+
+.gu-cause__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gu-cause__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "bar bar";
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.gu-cause__label {
+  grid-area: label;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gu-cause__value {
+  grid-area: value;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gu-cause__bar {
+  grid-area: bar;
+  position: relative;
+  height: 8px;
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.gu-cause__axis {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-border-strong);
+}
+
+.gu-cause__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: width var(--motion-important) ease;
+}
+
+/* Neutral colours: a bar to the right adds to the number, to the left takes away */
+.gu-cause__fill--pos {
+  left: 50%;
+  background: var(--color-brand-strong);
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
+
+.gu-cause__fill--neg {
+  right: 50%;
+  background: var(--color-text-secondary);
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+}
+
+@container (min-width: 440px) {
+  .gu-cause__row {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 6.5rem;
+    grid-template-areas: "label bar value";
+  }
+
+  .gu-cause__value {
+    justify-content: flex-end;
+  }
+}
+
+.gu-cause__explain,
+.gu-cause__toggle {
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-brand-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.gu-cause__toggle {
+  justify-self: start;
+}
+
+/* ─── Narrative transition ──────────────────────────────────────────────── */
+
+.gu-narrative {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-transition);
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: var(--color-bg);
+}
+
+.gu-narrative__skip {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.gu-narrative__line {
+  max-width: 28ch;
+  text-align: center;
+  animation: gu-narrative-in var(--motion-important) ease-out;
+}
+
+@keyframes gu-narrative-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

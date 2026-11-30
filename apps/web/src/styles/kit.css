@@ -1,0 +1,106 @@
+/* Layout for the design kit page only. */
+
+.kit-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.kit-section__head {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 70ch;
+}
+
+.kit-example {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.kit-example__label {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kit-stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.kit-narrow {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 520px;
+}
+
+.gu-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+/* Mobile shows two small metric cards across (DESIGN_SYSTEM.md §23) */
+.gu-grid--metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .gu-grid--cards,
+  .gu-grid--fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .gu-grid--metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gu-grid--cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gu-grid--fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kit-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.kit-swatch {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.kit-swatch__chip {
+  display: block;
+  height: 40px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+/* A 44px checkbox row */
+.kit-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target-min);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.kit-check input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--color-brand-strong);
+}

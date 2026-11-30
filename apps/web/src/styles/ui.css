@@ -1,0 +1,1042 @@
+/*
+ * Primitives: button, badge, progress, fields, cards, selectable options, sheet.
+ * Rules that every control here follows:
+ *   - interactive height uses --touch-target-min (44px) or larger;
+ *   - control edges use --color-border-strong (3:1 against the surface);
+ *   - state is never colour alone (text, icon, border weight or shape also change);
+ *   - the global :focus-visible ring is not removed.
+ */
+
+/* ─── Button ────────────────────────────────────────────────────────────── */
+
+.gu-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-standard) ease,
+    border-color var(--motion-standard) ease;
+}
+
+.gu-button--lg {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+}
+
+/* Small is 32px tall but keeps a 44px hit area through the pseudo-element */
+.gu-button--sm {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  font-size: 14px;
+}
+
+.gu-button--sm::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+  min-height: var(--touch-target-min);
+}
+
+.gu-button--full {
+  width: 100%;
+}
+
+.gu-button--primary {
+  background: var(--color-brand-strong);
+  color: var(--color-on-brand);
+}
+.gu-button--primary:hover:not(:disabled) {
+  background: var(--color-brand-strong-hover);
+}
+
+.gu-button--secondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+.gu-button--secondary:hover:not(:disabled) {
+  background: var(--color-surface-subtle);
+}
+
+.gu-button--ghost {
+  background: transparent;
+  color: var(--color-brand-text);
+}
+.gu-button--ghost:hover:not(:disabled) {
+  background: var(--color-brand-subtle);
+}
+
+.gu-button--danger {
+  background: var(--color-danger);
+  color: var(--color-on-brand);
+}
+.gu-button--danger:hover:not(:disabled) {
+  background: var(--color-danger-text);
+}
+
+.gu-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.gu-button.is-loading {
+  cursor: progress;
+  opacity: 1;
+}
+
+.gu-spin {
+  animation: gu-spin 900ms linear infinite;
+}
+
+@keyframes gu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Badge ─────────────────────────────────────────────────────────────── */
+
+.gu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gu-badge--simulation {
+  background: var(--color-brand-subtle);
+  color: var(--color-brand-text);
+}
+.gu-badge--live {
+  background: var(--color-success-subtle);
+  color: var(--color-success-text);
+}
+.gu-badge--new {
+  background: var(--color-info-subtle);
+  color: var(--color-info-text);
+}
+.gu-badge--warning {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning-text);
+}
+.gu-badge--high-impact {
+  background: var(--color-danger-subtle);
+  color: var(--color-danger-text);
+}
+.gu-badge--pending {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+}
+.gu-badge--resolved {
+  background: var(--color-success-subtle);
+  color: var(--color-success-text);
+}
+
+/* ─── Progress ──────────────────────────────────────────────────────────── */
+
+.gu-progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gu-progress__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gu-progress__value {
+  font-weight: 600;
+}
+
+.gu-progress__track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.gu-progress__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  transition: width var(--motion-important) ease;
+}
+
+/* ─── Fields ────────────────────────────────────────────────────────────── */
+
+.gu-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gu-field__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.gu-field__helper {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.gu-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-danger-text);
+}
+
+.gu-field__error svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.gu-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.gu-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.gu-field.has-error .gu-input {
+  border-color: var(--color-danger-text);
+  border-width: 2px;
+}
+
+.gu-select {
+  position: relative;
+}
+
+.gu-select .gu-input {
+  appearance: none;
+  padding-right: var(--space-8);
+  cursor: pointer;
+}
+
+.gu-select__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ─── Cards ─────────────────────────────────────────────────────────────── */
+
+.gu-card {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+
+.gu-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gu-card__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gu-card__footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Metric */
+.gu-metric__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.gu-metric__label {
+  color: var(--color-text-secondary);
+}
+
+.gu-metric__value {
+  margin: 0;
+}
+
+.gu-metric__change {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* Event */
+.gu-event__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gu-event__category {
+  color: var(--color-text-secondary);
+  text-transform: capitalize;
+}
+
+.gu-event__impact {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  background: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+}
+
+.gu-event__impact-value {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.gu-event__cta {
+  padding-top: var(--space-1);
+}
+
+/* Health */
+.gu-health__status,
+.gu-health__trend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.gu-health--strong .gu-health__status,
+.gu-health--good .gu-health__status {
+  color: var(--color-success-text);
+}
+.gu-health--attention .gu-health__status {
+  color: var(--color-warning-text);
+}
+.gu-health--risk .gu-health__status {
+  color: var(--color-danger-text);
+}
+
+.gu-health__dimension {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+/* ─── Selectable decision options ───────────────────────────────────────── */
+
+.gu-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gu-options__legend {
+  padding: 0;
+  margin-bottom: var(--space-4);
+}
+
+.gu-options__grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .gu-options__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gu-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+/* The real radio stays in place (focusable, announced); it is only visually hidden */
+.gu-option__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gu-option__body {
+  display: grid;
+  gap: var(--space-3);
+  min-height: var(--touch-target-min);
+  height: 100%;
+  padding: var(--card-padding);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  transition: background-color var(--motion-standard) ease;
+}
+
+.gu-option:hover .gu-option__body {
+  background: var(--color-surface-subtle);
+}
+
+.gu-option.is-selected .gu-option__body {
+  background: var(--color-brand-subtle);
+  border-color: var(--color-brand-strong);
+  /* A thicker edge without shifting layout */
+  box-shadow: inset 0 0 0 1px var(--color-brand-strong);
+}
+
+.gu-option__input:focus-visible + .gu-option__body {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.gu-option__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.gu-option__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-on-brand);
+}
+
+.gu-option.is-selected .gu-option__mark {
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+
+.gu-option__detail {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gu-option__desc {
+  color: var(--color-text-secondary);
+}
+
+/* ─── Sheet ─────────────────────────────────────────────────────────────── */
+
+.gu-sheet-host {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.gu-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.gu-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 90dvh;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-3);
+  animation: gu-sheet-up var(--motion-standard) ease-out;
+}
+
+.gu-sheet:focus {
+  outline: none;
+}
+
+.gu-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-2) var(--space-5);
+}
+
+.gu-sheet__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.gu-sheet__close:hover {
+  background: var(--color-surface-subtle);
+}
+
+.gu-sheet__body {
+  padding: var(--space-2) var(--space-5) var(--space-5);
+  overflow-y: auto;
+}
+
+.gu-sheet__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .gu-sheet-host {
+    align-items: center;
+  }
+
+  .gu-sheet {
+    width: min(520px, calc(100% - 2 * var(--gutter)));
+    max-height: 80dvh;
+    border-radius: var(--radius-lg);
+    animation-name: gu-sheet-fade;
+  }
+}
+
+@keyframes gu-sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gu-sheet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ─── Decision option extras (onboarding choices, default notes) ────────── */
+
+.gu-option.is-disabled {
+  cursor: not-allowed;
+}
+
+.gu-option.is-disabled .gu-option__input {
+  cursor: not-allowed;
+}
+
+.gu-option.is-disabled .gu-option__body {
+  background: var(--color-surface-subtle);
+  border-style: dashed;
+}
+
+.gu-option.is-disabled:hover .gu-option__body {
+  background: var(--color-surface-subtle);
+}
+
+.gu-option.is-disabled .gu-option__title,
+.gu-option.is-disabled .gu-option__desc {
+  color: var(--color-text-secondary);
+}
+
+.gu-option__badge {
+  flex: none;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.gu-option__head {
+  align-items: center;
+}
+
+.gu-option__title {
+  flex: 1;
+}
+
+.gu-option__note {
+  color: var(--color-text-secondary);
+}
+
+/* ─── Ratings ───────────────────────────────────────────────────────────── */
+
+.gu-ratings {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.gu-rating {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gu-rating__symbols {
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* ─── Empty state ───────────────────────────────────────────────────────── */
+
+.gu-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.gu-empty__title {
+  margin: 0;
+}
+
+/* ─── Reflect chips ─────────────────────────────────────────────────────── */
+
+.gu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gu-chip {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.gu-chip__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gu-chip__face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gu-chip:hover .gu-chip__face {
+  background: var(--color-surface-subtle);
+}
+
+.gu-chip.is-selected .gu-chip__face {
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+  color: var(--color-on-brand);
+  font-weight: 700;
+}
+
+.gu-chip__input:focus-visible + .gu-chip__face {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ─── Standalone layout (landing, onboarding): no navigation ────────────── */
+
+.gu-focus {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.gu-focus__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--gutter);
+}
+
+.gu-focus__brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gu-focus__main {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--gutter);
+}
+
+.gu-focus__main:focus {
+  outline: none;
+}
+
+.gu-stack {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.gu-stack--tight {
+  gap: var(--space-3);
+}
+
+.gu-grid-2 {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .gu-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.gu-actions--between {
+  justify-content: space-between;
+}
+
+.gu-keyvalue {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gu-keyvalue dt {
+  color: var(--color-text-secondary);
+}
+
+.gu-keyvalue dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gu-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target-min);
+  color: var(--color-brand-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gu-back:hover {
+  text-decoration: underline;
+}
+
+.gu-hero {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 40rem;
+}
+
+.gu-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gu-list-card {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gu-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gu-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-info-subtle);
+  color: var(--color-info-text);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gu-callout--warn {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning-text);
+}
+
+.gu-callout svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Event and prediction cards read best at a comfortable line length */
+.gu-narrow-card {
+  max-width: 560px;
+}
+
+/* A link-style button that is part of a sentence. On its own line, add .gu-hit for a 44px hit area. */
+.gu-linkish {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-brand-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/*
+ * A link or link-style button that stands on its own line, not inside a sentence, gets a 44px hit
+ * area. (Inside a sentence the link stays inline and keeps the sentence's line height.)
+ */
+.gu-hit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+}
+
+/*
+ * Big numbers never break across lines, and they fit the card they are in, whatever the window,
+ * the sidebar or the size of the number. The card is a size container, and the figure is sized
+ * from the card's own width and from how many characters it has (--chars, set by the card): about
+ * 0.62em a character, so the whole figure just fits, between 14px and 40px. "$89,281" or
+ * "-$1,240,000" shrinks rather than spilling out, and "248" stays large. A fixed size per window
+ * width could not know how much room the sidebar left or how long the number was.
+ */
+.gu-metric__list {
+  container-type: inline-size;
+}
+
+.gu-metric__value {
+  white-space: nowrap;
+  font-size: clamp(14px, calc(100cqw / (var(--chars, 7) * 0.62)), 40px);
+  line-height: 1.2;
+}
+
+.gu-bullets {
+  list-style: disc;
+  margin: 0;
+  padding-left: var(--space-5, 20px);
+  display: grid;
+  gap: var(--space-2, 8px);
+}
+
+/* A small table for comparing where different choices or attempts led (the debrief). */
+.gu-compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.gu-compare caption {
+  text-align: left;
+  color: var(--color-text-secondary);
+  padding-bottom: var(--space-2);
+}
+
+.gu-compare th,
+.gu-compare td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gu-compare th[scope="col"] {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.gu-compare td.gu-compare__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The row that is the run as it really went. Marked by words too, never by colour alone. */
+.gu-compare tr.is-yours th,
+.gu-compare tr.is-yours td {
+  font-weight: 700;
+}
+
+/* "How is this calculated?": each area, then what it looks at */
+.gu-how {
+  display: grid;
+  gap: var(--space-3, 12px);
+  margin: 0;
+}
+.gu-how__row dt {
+  font-weight: 600;
+}
+.gu-how__row dd {
+  margin: 0;
+}
+
+/* Insights: line charts and finding cards */
+.gu-chart {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2, 8px);
+  min-width: 0;
+}
+.gu-chart__head {
+  display: grid;
+  gap: 2px;
+}
+.gu-chart__latest {
+  margin: 0;
+}
+.gu-chart__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.gu-chart__plot {
+  border-radius: 8px;
+  touch-action: pan-y;
+}
+.gu-chart__plot:focus-visible {
+  outline: 2px solid var(--color-brand-strong);
+  outline-offset: 2px;
+}
+.gu-chart__svg {
+  display: block;
+  max-width: 100%;
+}
+.gu-chart__grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+.gu-chart__zero {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+.gu-chart__tick {
+  fill: var(--color-text-secondary);
+  font-size: 12px;
+}
+.gu-chart__line {
+  fill: none;
+  stroke: var(--color-brand-strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.gu-chart__cross {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+.gu-chart__ring {
+  fill: var(--color-surface);
+}
+.gu-chart__dot {
+  fill: var(--color-brand-strong);
+}
+.gu-chart__table summary {
+  min-height: var(--touch-target-min);
+  padding-block: 10px;
+  cursor: pointer;
+  color: var(--color-brand-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.gu-chart__table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+.gu-chart__table th,
+.gu-chart__table td {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border);
+  font-variant-numeric: tabular-nums;
+}
+.gu-finding__label {
+  margin: 12px 0 2px;
+  font-weight: 600;
+}

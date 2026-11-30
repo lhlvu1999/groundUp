@@ -1,0 +1,36 @@
+{
+  "name": "@groundup/balance",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Monte Carlo balance harness and scripted bot strategies (Node CLI)",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "headless": "tsx src/headless.ts",
+    "events": "tsx src/coverage.ts",
+    "balance": "tsx src/cli.ts",
+    "balance:check": "tsx src/cli.ts --check",
+    "playtest:summary": "tsx src/playtest-cli.ts",
+    "balance:profit": "tsx src/profit-cli.ts",
+    "balance:cash": "tsx src/cash-cli.ts",
+    "balance:findings": "tsx src/findings-cli.ts",
+    "playtest:packet": "tsx src/packet-cli.ts",
+    "models:release": "tsx src/models-cli.ts",
+    "models:check": "tsx src/models-cli.ts --check"
+  },
+  "dependencies": {
+    "@groundup/content": "workspace:*",
+    "@groundup/engine": "workspace:*",
+    "@groundup/metrics": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "vitest": "^4.1.12"
+  }
+}

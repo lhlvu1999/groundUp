@@ -1,0 +1,43 @@
+{
+  "name": "groundup",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Business simulation + management app (Stage 0: Core Loop Slice)",
+  "packageManager": "pnpm@8.15.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @groundup/web dev",
+    "playtest:serve": "pnpm --filter @groundup/web serve:playtest",
+    "build": "pnpm -r build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "balance": "pnpm --filter @groundup/balance balance",
+    "balance:check": "pnpm --filter @groundup/balance balance:check",
+    "playtest:summary": "pnpm --filter @groundup/balance playtest:summary",
+    "playtest:packet": "pnpm --filter @groundup/balance playtest:packet",
+    "models:release": "pnpm --filter @groundup/balance models:release",
+    "models:check": "pnpm --filter @groundup/balance models:check",
+    "testers": "pnpm --filter @groundup/web testers",
+    "api:dev": "pnpm --filter @groundup/api dev",
+    "db:migrate": "pnpm --filter @groundup/api migrate",
+    "db:analytics": "pnpm --filter @groundup/api analytics",
+    "db:import": "pnpm --filter @groundup/api ingest",
+    "db:smoke": "pnpm --filter @groundup/api smoke",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm balance:check && pnpm format:check",
+    "db:purge": "pnpm --filter @groundup/api purge",
+    "db:delete": "pnpm --filter @groundup/api delete-label"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "@types/node": "^22.9.0",
+    "eslint": "^9.14.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.13.0"
+  }
+}

@@ -1,0 +1,108 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden run > matches the stored 12-week outcome for a fixed seed and policy 1`] = `
+[
+  {
+    "cash": 4759480,
+    "customers": 260,
+    "events": [],
+    "profit": -240520,
+    "revenue": 130000,
+    "week": "W01",
+  },
+  {
+    "cash": 4538226,
+    "customers": 317,
+    "events": [
+      "supplier_price_increase",
+    ],
+    "profit": -221254,
+    "revenue": 158500,
+    "week": "W02",
+  },
+  {
+    "cash": 4362786,
+    "customers": 478,
+    "events": [],
+    "profit": -175440,
+    "revenue": 239000,
+    "week": "W03",
+  },
+  {
+    "cash": 4233746,
+    "customers": 623,
+    "events": [
+      "catering_order",
+    ],
+    "profit": -129040,
+    "revenue": 311500,
+    "week": "W04",
+  },
+  {
+    "cash": 4125826,
+    "customers": 689,
+    "events": [],
+    "profit": -107920,
+    "revenue": 344500,
+    "week": "W05",
+  },
+  {
+    "cash": 4090546,
+    "customers": 916,
+    "events": [],
+    "profit": -35280,
+    "revenue": 458000,
+    "week": "W06",
+  },
+  {
+    "cash": 4122786,
+    "customers": 1127,
+    "events": [],
+    "profit": 32240,
+    "revenue": 563500,
+    "week": "W07",
+  },
+  {
+    "cash": 4244626,
+    "customers": 1407,
+    "events": [],
+    "profit": 121840,
+    "revenue": 703500,
+    "week": "W08",
+  },
+  {
+    "cash": 4447106,
+    "customers": 1659,
+    "events": [],
+    "profit": 202480,
+    "revenue": 829500,
+    "week": "W09",
+  },
+  {
+    "cash": 4713266,
+    "customers": 1858,
+    "events": [],
+    "profit": 266160,
+    "revenue": 929000,
+    "week": "W10",
+  },
+  {
+    "cash": 4989026,
+    "customers": 1888,
+    "events": [
+      "saturday_rush",
+    ],
+    "profit": 275760,
+    "revenue": 944000,
+    "week": "W11",
+  },
+  {
+    "cash": 5262226,
+    "customers": 1880,
+    "events": [],
+    "profit": 273200,
+    "revenue": 940000,
+    "week": "W12",
+  },
+]
+`;

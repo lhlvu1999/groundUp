@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.playtest
+apps/api/.data/
+
+# Participants' exported runs: a label such as P03, the business name they typed, and a timestamped
+# activity log. Never commit them (see PRIVACY_REVIEW.md). The folder stays, so the kit's
+# "put the file in playtest/exports/" still works after a clone.
+playtest/exports/*
+!playtest/exports/.gitkeep

@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/coverage
+**/.data
+**/.env
+**/.env.*
+.git
+spec-v1
+playtest
+*.md
+!apps/api/migrations/**

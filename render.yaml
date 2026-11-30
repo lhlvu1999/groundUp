@@ -1,0 +1,79 @@
+# Render Blueprint: the run database, the API and the web app, in one region.
+# See HOSTING.md for what to do before and after using this file, and the cost (about $13 a month).
+# Checked against Render's published schema (https://render.com/schema/render.yaml.json); not yet
+# run on a real account, so read HOSTING.md "First deploy" for what to confirm.
+#
+# Needs: the repository pushed to GitHub or GitLab (this folder is not a git repository yet).
+
+databases:
+  - name: groundup-db
+    plan: basic-256mb # paid: includes point-in-time recovery (the free plan has none and expires)
+    diskSizeGB: 1
+    postgresMajorVersion: "16"
+    region: oregon # change both regions (this one and the API's) together; they must match
+    ipAllowList: [] # no access from the internet; only the API, over Render's private network
+
+services:
+  - type: web
+    name: groundup-api
+    runtime: docker
+    plan: starter # always on. Keep one instance: the rate limiter lives in memory
+    region: oregon
+    numInstances: 1
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false # deploy by hand while the pilot holds real participants' data
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: groundup-db
+          property: connectionString
+      - key: ADMIN_TOKEN
+        generateValue: true # read it in the dashboard (Environment); never commit it
+      - key: ALLOWED_ORIGINS
+        fromService:
+          type: static
+          name: groundup-web
+          envVarKey: RENDER_EXTERNAL_URL
+      # NODE_ENV=production is set by the Dockerfile, which is what makes a missing
+      # DATABASE_URL a startup error rather than a silent local file.
+
+  - type: web
+    name: groundup-web
+    runtime: static
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @groundup/web build
+    staticPublishPath: ./apps/web/dist
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL # fixed into the build, so changing it needs a new deploy
+        fromService:
+          type: web
+          name: groundup-api
+          envVarKey: RENDER_EXTERNAL_URL
+    headers:
+      # Safe defaults for any static site: no guessing file types, no framing, no referrer sent,
+      # and no camera, microphone or location (the app uses none).
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      # Built files have a content hash in their name, so they can be cached for a year; the page
+      # itself must be fetched again so a new deploy is picked up at once.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+    # No rewrite rule: the app uses hash routes (#/...), so every address is the one index.html.

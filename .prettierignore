@@ -1,0 +1,8 @@
+# Specs are authored separately; do not reformat them here
+*.md
+spec-v1/
+
+pnpm-lock.yaml
+**/dist/
+**/coverage/
+packages/content/src/archive.generated.ts

@@ -1,0 +1,10 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`createRng > matches known values (golden): changing the algorithm breaks every saved run 1`] = `
+[
+  0.40601517423056066,
+  0.4941777039784938,
+  0.46656599058769643,
+  0.12868505041114986,
+]
+`;

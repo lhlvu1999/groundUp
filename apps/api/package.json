@@ -1,0 +1,33 @@
+{
+  "name": "@groundup/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Run database and API: stores opted-in simulation and live-business runs for analysis",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/server.ts",
+    "migrate": "tsx src/migrate-cli.ts",
+    "analytics": "tsx src/analytics-cli.ts",
+    "ingest": "tsx src/import-cli.ts",
+    "smoke": "tsx src/smoke-cli.ts",
+    "purge": "tsx src/purge-cli.ts",
+    "delete-label": "tsx src/delete-cli.ts"
+  },
+  "dependencies": {
+    "@groundup/content": "workspace:*",
+    "@groundup/engine": "workspace:*",
+    "@groundup/metrics": "workspace:*",
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.6.12",
+    "pg": "^8.13.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.14",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "vitest": "^4.1.12"
+  }
+}

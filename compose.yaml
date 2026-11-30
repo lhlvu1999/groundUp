@@ -1,0 +1,39 @@
+# Local run database: Postgres and the API.
+#   docker compose up --build
+# The defaults below are for local development only. Set real values in the environment (or a
+# .env file next to this one) for anything that is reachable by other people.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: groundup
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-groundup-dev}
+      POSTGRES_DB: groundup
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U groundup -d groundup"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # 5433 on this machine, so it does not clash with a Postgres you already run.
+    ports:
+      - "127.0.0.1:5433:5432"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://groundup:${DB_PASSWORD:-groundup-dev}@db:5432/groundup
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-dev-admin-token}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "127.0.0.1:8787:8787"
+    restart: unless-stopped
+
+volumes:
+  dbdata:

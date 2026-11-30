@@ -1,0 +1,243 @@
+/*
+ * Responsive frame (UX_SPEC.md §3, DESIGN_SYSTEM.md §17-18).
+ *
+ *   mobile  (<768)      top app bar, bottom navigation
+ *   tablet  (768-1023)  icon rail (--layout-rail) on the left
+ *   desktop (>=1024)    sidebar (--layout-sidebar) with labels
+ */
+
+.gu-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  /* Room for the fixed bottom navigation on mobile */
+  padding-bottom: calc(var(--layout-bottom-nav) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ─── Top bar ───────────────────────────────────────────────────────────── */
+
+.gu-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--layout-topbar);
+  padding: var(--space-2) var(--gutter);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gu-topbar__context {
+  display: grid;
+  min-width: 0;
+}
+
+.gu-topbar__business,
+.gu-topbar__period {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gu-topbar__period {
+  color: var(--color-text-secondary);
+}
+
+/* ─── Navigation (mobile: bottom bar) ───────────────────────────────────── */
+
+.gu-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-nav);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--color-nav);
+  color: var(--color-nav-text);
+}
+
+.gu-nav__brand {
+  display: none;
+}
+
+.gu-nav__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: var(--layout-bottom-nav);
+}
+
+.gu-nav__cell {
+  display: flex;
+}
+
+.gu-nav__item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch-target-min);
+  padding: var(--space-1);
+  color: var(--color-nav-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a.gu-nav__item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gu-nav__item.is-active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* A bar marks the current item in addition to the heavier text, never colour alone */
+.gu-nav__item.is-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 0 0 3px 3px;
+}
+
+.gu-nav__item.is-disabled {
+  color: var(--color-nav-text-muted);
+  cursor: not-allowed;
+}
+
+/* A white ring reads on the dark navigation */
+.gu-nav :focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -3px;
+}
+
+/* ─── Main ──────────────────────────────────────────────────────────────── */
+
+.gu-main {
+  min-width: 0;
+  padding: var(--gutter);
+}
+
+.gu-main:focus {
+  outline: none;
+}
+
+.gu-main__inner {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  max-width: var(--layout-content-max);
+  margin: 0 auto;
+}
+
+.gu-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.gu-page-header__text {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 60ch;
+}
+
+/* ─── Tablet: icon rail ─────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  .gu-shell {
+    grid-template-columns: var(--layout-rail) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "nav topbar"
+      "nav main";
+    padding-bottom: 0;
+  }
+
+  .gu-topbar {
+    grid-area: topbar;
+  }
+
+  .gu-main {
+    grid-area: main;
+  }
+
+  .gu-nav {
+    grid-area: nav;
+    position: sticky;
+    top: 0;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    height: 100dvh;
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .gu-nav__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 72px;
+    gap: var(--space-1);
+    height: auto;
+  }
+
+  .gu-nav__item {
+    border-radius: var(--radius-md);
+  }
+
+  .gu-nav__item.is-active::before {
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    right: auto;
+    width: 3px;
+    height: auto;
+    border-radius: 0 3px 3px 0;
+  }
+}
+
+/* ─── Desktop: sidebar ──────────────────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  .gu-shell {
+    grid-template-columns: var(--layout-sidebar) minmax(0, 1fr);
+  }
+
+  .gu-nav {
+    padding: var(--space-5) var(--space-3);
+  }
+
+  .gu-nav__brand {
+    display: block;
+    padding: 0 var(--space-3) var(--space-5);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .gu-nav__list {
+    grid-auto-rows: var(--touch-target-min);
+  }
+
+  .gu-nav__item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: 0 var(--space-3);
+    font-size: 15px;
+  }
+}
