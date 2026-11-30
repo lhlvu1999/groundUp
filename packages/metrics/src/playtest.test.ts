@@ -295,7 +295,13 @@ describe("what the player was shown", () => {
     const a = {
       ...withFindings({ 3: [cash], 4: [cash, lost] }),
       participant: "P01",
-      log: [viewed(0, [cash, lost]), at(1, "health_sheet_opened"), at(2, "debrief_viewed")],
+      log: [
+        viewed(0, [cash, lost]),
+        at(1, "health_sheet_opened"),
+        at(2, "debrief_viewed"),
+        at(3, "money_table_opened"),
+        at(4, "money_table_opened"),
+      ],
     };
     const b = {
       ...withFindings({ 3: [cash] }),
@@ -306,12 +312,28 @@ describe("what the player was shown", () => {
     const g = summarizeExports([a, b, c]);
     expect(g.openedInsights).toBe(2); // P01 and P03
     expect(g.openedChartTable).toBe(1);
+    expect(g.openedMoneyTable).toBe(1); // P01, who opened it twice, counts once
     expect(g.openedHealthSheet).toBe(1);
     expect(g.openedDebrief).toBe(1);
     expect(g.findings).toEqual([
       { id: "cash_runway", shown: 2, seen: 1 }, // shown to P01 and P02; only P01 saw it
       { id: "lost_sales", shown: 2, seen: 1 }, // shown to P01 and P03; P03 opened Insights with none showing
     ]);
+  });
+
+  it("counts each time the money table was opened, and prints how many opened it; an export from before it existed has none", () => {
+    const some = summarizeExports([
+      {
+        ...makeExport(),
+        participant: "P01",
+        log: [at(0, "money_table_opened"), at(1, "money_table_opened")],
+      },
+    ]);
+    expect(some.participants[0]?.moneyTableOpens).toBe(2);
+    expect(renderSummary(some)).toContain("the money table 1");
+    const none = summarizeExports([makeExport()]);
+    expect(none.participants[0]?.moneyTableOpens).toBe(0);
+    expect(renderSummary(none)).toContain("the money table 0");
   });
 
   it("says so when no finding showed, and lists them with who saw them when some did", () => {

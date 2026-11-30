@@ -10,6 +10,7 @@ import type {
   EffectDefinition,
   EventDefinition,
   ModelDefinition,
+  ModelParams,
   Range,
   StatTarget,
 } from "@groundup/engine";
@@ -24,6 +25,24 @@ export const dollars = (cents: number): string => {
 };
 
 export const percent = (x: number): string => `${Math.round(x * 100)}%`;
+
+/** The card fee on one sale at the starting price, in cents; zero for a model with no card fees. */
+const cardFeeAt = (p: ModelParams): number =>
+  p.cardFees ? Math.round(p.cardFees.rate * p.start.price + p.cardFees.fixed) : 0;
+
+/** The named lines of the "other fixed costs", for the review question; nothing when the model has none. */
+const fixedLinesSentence = (p: ModelParams): string =>
+  p.otherFixedLines
+    ? ` We split it into: ${p.otherFixedLines
+        .map((line) => `${text(`fixedline.${line.id}`).toLowerCase()} ${dollars(line.cents)}`)
+        .join("; ")}. Which of these are off, and what is missing?`
+    : "";
+
+/** One sentence on card fees for the "Costs" line, or nothing when the model has none. */
+const cardFeeSentence = (p: ModelParams): string =>
+  p.cardFees
+    ? ` Each sale also pays card fees of ${(p.cardFees.rate * 100).toFixed(1)}% plus ${p.cardFees.fixed} cents (${dollars(cardFeeAt(p))} on a ${dollars(p.start.price)} drink).`
+    : "";
 
 const range = (r: Range, fmt: (n: number) => string): string =>
   typeof r === "number" ? fmt(r) : `${fmt(r.min)} to ${fmt(r.max)}`;
@@ -177,7 +196,7 @@ function firstQuarter(model: ModelDefinition, locationId: string) {
     (location.monthlyRent * 12) / 52 +
     p.start.otherFixed +
     p.start.marketing;
-  const breakEvenPerWeek = weeklyFixed / (p.start.price - p.start.ingredientCost);
+  const breakEvenPerWeek = weeklyFixed / (p.start.price - p.start.ingredientCost - cardFeeAt(p));
   return {
     first: (customers[0] ?? 0) / 7,
     last: (customers[customers.length - 1] ?? 0) / 7,
@@ -233,7 +252,7 @@ export function buildRealismPacket(model: ModelDefinition): string {
     "",
     `1. **The first weeks.** Is it believable that a new ${sampleName} shop serves about ${Math.round(sample.first)} customers a day in its first week and about ${Math.round(sample.last)} by week ${p.runLengthWeeks}? How many did yours serve in week 1 and in month 3?`,
     `2. **Time to break even.** In the simulation a ${sampleName} shop reaches about ${percent(sample.coverage)} of break-even sales by week ${p.runLengthWeeks}. How long did your shop (or one you know) take to cover its costs, and when did it first make a profit?`,
-    `3. **Other fixed costs.** We use ${dollars(p.start.otherFixed)} a week (about ${dollars(Math.round((p.start.otherFixed * 52) / 12))} a month) for everything that is not payroll, rent, marketing or ingredients, plus ${dollars(p.start.marketing)} a week of marketing. Too high, too low, or about right?`,
+    `3. **Other fixed costs.** We use ${dollars(p.start.otherFixed)} a week (about ${dollars(Math.round((p.start.otherFixed * 52) / 12))} a month) for everything that is not payroll, rent, marketing or ingredients, plus ${dollars(p.start.marketing)} a week of marketing.${fixedLinesSentence(p)} Too high, too low, or about right?`,
     `4. **Wages.** We use ${dollars(p.start.wage)} an hour plus ${percent(p.finance.payrollTaxRate)} for payroll costs. What do you pay baristas, and in which area?`,
     `5. **What a customer spends.** We use ${dollars(p.start.price)} per customer, with about ${percent(p.start.ingredientCost / p.start.price)} of that going on ingredients. Is that a drink-only visit? What is a typical total including food?`,
     `6. **The goal.** Is "bring sales up to ${percent(GOAL_COST_COVERAGE)} of break-even in the first three months" a fair first-quarter target for a shop that is doing reasonably well? Too easy, too hard?`,
@@ -252,7 +271,7 @@ export function buildRealismPacket(model: ModelDefinition): string {
     `3. **Capacity.** Each staff hour serves about ${p.capacity.customersPerStaffHour} customers. When the shop gets busy, waits get longer; long waits lose customers and hurt reputation.`,
     `4. **Reputation and loyalty.** Reputation moves toward the quality of service and value for money (${percent(p.reputation.serviceWeight)} service, ${percent(p.reputation.valueWeight)} value). Loyalty follows reputation more slowly, and brings regulars.`,
     `5. **Morale.** Staff morale responds to pay and to workload. Low morale lowers how many customers the team can serve.`,
-    `6. **Costs.** Each drink costs ${dollars(p.start.ingredientCost)} in ingredients (at a ${dollars(p.start.price)} price). Wages carry ${percent(p.finance.payrollTaxRate)} on top for payroll costs. Rent, marketing and other fixed costs are paid every week.`,
+    `6. **Costs.** Each drink costs ${dollars(p.start.ingredientCost)} in ingredients (at a ${dollars(p.start.price)} price).${cardFeeSentence(p)} Wages carry ${percent(p.finance.payrollTaxRate)} on top for payroll costs. Rent, marketing and other fixed costs are paid every week.`,
     '7. **Luck.** Each game has a hidden "how well the concept suits this place" factor, and each week has a small random swing in demand.',
     "",
     "### Questions for you",

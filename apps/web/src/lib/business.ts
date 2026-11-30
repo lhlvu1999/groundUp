@@ -56,6 +56,17 @@ export interface BusinessWords {
   busyLabel: string;
   lostLabel: string;
   fixedLabel: string;
+  /** The names of the lines in "Where the money went" that differ by business. */
+  moneyLines: {
+    /** What the items sold cost: "Ingredients" or "Materials". */
+    product: string;
+    /** The fee on each sale: "Card fees" or "Payment fees". */
+    fees: string;
+    /** "Rent" or "Channel fee". */
+    rent: string;
+    /** "Marketing" or "Ads". */
+    marketing: string;
+  };
   /** Shown before the first week: what the business starts with in customers. */
   noCustomersYet: string;
   /** "New shops usually lose money at first." */
@@ -126,6 +137,7 @@ export const coffeeProfile: BusinessProfile = {
     busyLabel: "How full the shop was",
     lostLabel: "Customers who left without being served",
     fixedLabel: "Rent and other fixed costs per week",
+    moneyLines: { product: "Ingredients", fees: "Card fees", rent: "Rent", marketing: "Marketing" },
     noCustomersYet: "None yet, you open next",
     newBusinessNote: "New shops usually lose money at first.",
     slowToBreakEven: "New shops often take many months to get all the way there.",
@@ -144,7 +156,12 @@ export const coffeeProfile: BusinessProfile = {
   t: (key, values) => textFor("coffee_shop", key, values),
   nameSuggestions: (siteId) =>
     COFFEE_NAMES[siteId] ?? ["Northstar Coffee", "Corner Bean", "The Daily Grind"],
-  marginPerSale: (state) => state.stats.price - state.stats.ingredientCost,
+  marginPerSale: (state, model = coffeeShopModel) => {
+    // The rules the run is being played under, which may be an earlier release with no card fee.
+    const { cardFees } = model.params;
+    const fee = cardFees ? Math.round(cardFees.rate * state.stats.price + cardFees.fixed) : 0;
+    return state.stats.price - state.stats.ingredientCost - fee;
+  },
 };
 
 // ─── Online store ──────────────────────────────────────────────────────────
@@ -185,6 +202,12 @@ export const onlineStoreProfile: BusinessProfile = {
     busyLabel: "How busy the makers were",
     lostLabel: "Orders lost (cancelled, or the shelf was empty)",
     fixedLabel: "Channel fees and other fixed costs per week",
+    moneyLines: {
+      product: "Materials",
+      fees: "Payment fees",
+      rent: "Channel fee",
+      marketing: "Ads",
+    },
     noCustomersYet: "None yet, you open next",
     newBusinessNote: "New stores usually lose money at first.",
     slowToBreakEven: "New stores often take many months to get all the way there.",

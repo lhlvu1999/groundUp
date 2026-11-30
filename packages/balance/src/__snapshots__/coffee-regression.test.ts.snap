@@ -2,6 +2,47 @@
 
 exports[`coffee shop output is frozen > replays to the same hashes for every place, seed and play style 1`] = `
 {
+  "downtown/regress-1/defer": "0d4d6d1d988a2f41",
+  "downtown/regress-1/rotate0": "5d9f9db90c927c4f",
+  "downtown/regress-1/rotate1": "69c638435f78e476",
+  "downtown/regress-1/rotate2": "f2b090fc40c1232e",
+  "downtown/regress-2/defer": "5e140b72f610d149",
+  "downtown/regress-2/rotate0": "4de5a050efb574e2",
+  "downtown/regress-2/rotate1": "bd116481d7da4454",
+  "downtown/regress-2/rotate2": "05b6ed48e6342e74",
+  "downtown/regress-3/defer": "fce5cdc1f27d6cd0",
+  "downtown/regress-3/rotate0": "b4576c4e77edbc13",
+  "downtown/regress-3/rotate1": "ad7a24d091e88ee1",
+  "downtown/regress-3/rotate2": "0cdca979d8ac0a84",
+  "residential/regress-1/defer": "581bdffb85cdb897",
+  "residential/regress-1/rotate0": "028fd9e68f764ce2",
+  "residential/regress-1/rotate1": "cd194b7ad491cb30",
+  "residential/regress-1/rotate2": "57130aad4c425225",
+  "residential/regress-2/defer": "9f1c6f6f7378f22b",
+  "residential/regress-2/rotate0": "66d0083f4fc06c42",
+  "residential/regress-2/rotate1": "859e0d472c8df4e7",
+  "residential/regress-2/rotate2": "348b205796e0957c",
+  "residential/regress-3/defer": "d60f9b9ef44fe295",
+  "residential/regress-3/rotate0": "4677c6ed9bb731ad",
+  "residential/regress-3/rotate1": "46b8f8506c8e203a",
+  "residential/regress-3/rotate2": "118a9f91f0725871",
+  "university/regress-1/defer": "77d9d3ad4f90b55e",
+  "university/regress-1/rotate0": "462128ea5e40f541",
+  "university/regress-1/rotate1": "cd9c08974a6aa73c",
+  "university/regress-1/rotate2": "fba3c43e27dcbe06",
+  "university/regress-2/defer": "6f7b94e4ff780f98",
+  "university/regress-2/rotate0": "7d8678d2417b2770",
+  "university/regress-2/rotate1": "d37caac411c52862",
+  "university/regress-2/rotate2": "4ce0cf2e4391d1ca",
+  "university/regress-3/defer": "2d18f5b6f49f069f",
+  "university/regress-3/rotate0": "b186c24881ddd743",
+  "university/regress-3/rotate1": "1687e3e2979dc7e1",
+  "university/regress-3/rotate2": "59b9d65e04222221",
+}
+`;
+
+exports[`coffee shop output is frozen > the first release of the rules still replays to the hashes it always had 1`] = `
+{
   "downtown/regress-1/defer": "b55b0f903a1164a9",
   "downtown/regress-1/rotate0": "487fa0766309b739",
   "downtown/regress-1/rotate1": "70a31899d920290f",

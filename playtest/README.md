@@ -74,7 +74,7 @@ If the participant is stuck for more than a minute, ask "What are you looking fo
 
 What to watch for: where they pause on a screen; words they misread (for example "profit" and "cash"); whether they open "Explain this"; whether they skip Predict and why; whether they notice "Why it happened"; whether the first week makes sense without help.
 
-**Insights, the health explanation and the debrief.** The game has three screens a player can choose to open or ignore: **Insights** (charts, and findings such as "Cash could run short"), **How is this calculated?** on Home, and the **Debrief** after the run. **Do not point at them or mention them.** Whether a participant finds them unprompted, and what they make of what is there, is exactly what the session is for. The game records whether each was opened and which findings were on the Insights page at the time (see "After all sessions"), so you do not need to time it, but do write down in the observer sheet what they said or did when they got there.
+**Insights, the health explanation, the money table and the debrief.** The game has four things a player can choose to open or ignore: **Insights** (charts, and findings such as "Cash could run short"), **How is this calculated?** on Home, the folded **"Where the money went"** table on the result screen (last week's profit line by line: sales, each cost, card fees, each fixed cost, and what was left), and the **Debrief** after the run. **Do not point at them or mention them.** Whether a participant finds them unprompted, and what they make of what is there, is exactly what the session is for. The game records whether each was opened and which findings were on the Insights page at the time (see "After all sessions"), so you do not need to time it, but do write down in the observer sheet what they said or did when they got there.
 
 - **On the Hard budget the cash finding shows for everyone.** In simulation it appears in every run on Hard from about week 3 and is true there (about half of coffee shop runs on Hard run out of cash). It does not mean the participant is doing badly, and it is not a hint about the catering order. Do not comment on it either way. Do write down whether they read it, what they took it to mean, and whether they changed anything afterwards.
 - A finding says what it saw and what might be worth a look. It never says what to do. If a participant says "it told me to ...", note the exact words: that is a wording problem.
@@ -99,7 +99,7 @@ This prints, for the group: completion of 8 weeks against the 70% target (A1), p
 It also says what the participants were shown and whether they looked:
 
 ```
-Screens opened (of 8): Insights 5, a chart's table 1, the health explanation 3, the debrief 6
+Screens opened (of 8): Insights 5, a chart's table 1, the money table 4, the health explanation 3, the debrief 6
 Findings (showing at the end of some week / on screen when they opened Insights):
   cash_runway: shown to 8, seen by 4
   lost_sales: shown to 5, seen by 3

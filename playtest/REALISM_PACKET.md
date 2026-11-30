@@ -22,15 +22,15 @@ What the simulation does for a shop that makes no decisions at all (one example 
 
 | Place | Customers a day, week 1 | Customers a day, week 12 | Customers a day needed to break even | Sales at week 12, as a share of break-even |
 | --- | --- | --- | --- | --- |
-| Downtown | 12 | 118 | 175 | 47% |
-| Residential | 6 | 58 | 145 | 28% |
-| University | 9 | 92 | 155 | 42% |
+| Downtown | 12 | 118 | 190 | 43% |
+| Residential | 6 | 58 | 158 | 25% |
+| University | 9 | 92 | 169 | 38% |
 
 Please answer from your own experience (rough numbers are fine; we would rather have yours than the figures we found in published guides, which come mostly from software and supply companies):
 
 1. **The first weeks.** Is it believable that a new Downtown shop serves about 12 customers a day in its first week and about 118 by week 12? How many did yours serve in week 1 and in month 3?
-2. **Time to break even.** In the simulation a Downtown shop reaches about 47% of break-even sales by week 12. How long did your shop (or one you know) take to cover its costs, and when did it first make a profit?
-3. **Other fixed costs.** We use $750 a week (about $3,250 a month) for everything that is not payroll, rent, marketing or ingredients, plus $150 a week of marketing. Too high, too low, or about right?
+2. **Time to break even.** In the simulation a Downtown shop reaches about 43% of break-even sales by week 12. How long did your shop (or one you know) take to cover its costs, and when did it first make a profit?
+3. **Other fixed costs.** We use $750 a week (about $3,250 a month) for everything that is not payroll, rent, marketing or ingredients, plus $150 a week of marketing. We split it into: utilities (power, water, gas) $210; insurance $80; till system and internet $60; accounting, licences and permits $70; repairs and cleaning supplies $140; everything else $190. Which of these are off, and what is missing? Too high, too low, or about right?
 4. **Wages.** We use $20.50 an hour plus 10% for payroll costs. What do you pay baristas, and in which area?
 5. **What a customer spends.** We use $5 per customer, with about 32% of that going on ingredients. Is that a drink-only visit? What is a typical total including food?
 6. **The goal.** Is "bring sales up to 80% of break-even in the first three months" a fair first-quarter target for a shop that is doing reasonably well? Too easy, too hard?
@@ -44,10 +44,10 @@ A run is 12 weeks. Each week the shop earns sales, pays its costs, and the owner
 
 1. **Customers.** The place sets how many people could visit. The share who actually do depends on awareness (how many locals know about you), reputation, loyalty, price, marketing, and the season.
 2. **Price.** Demand is elastic: raising price by 6% loses about 8% of customers at average sensitivity. Locations differ (students are more price-sensitive).
-3. **Capacity.** Each staff hour serves about 14 customers. When the shop gets busy, waits get longer; long waits lose customers and hurt reputation.
+3. **Capacity.** Each staff hour serves about 16 customers. When the shop gets busy, waits get longer; long waits lose customers and hurt reputation.
 4. **Reputation and loyalty.** Reputation moves toward the quality of service and value for money (70% service, 30% value). Loyalty follows reputation more slowly, and brings regulars.
 5. **Morale.** Staff morale responds to pay and to workload. Low morale lowers how many customers the team can serve.
-6. **Costs.** Each drink costs $1.62 in ingredients (at a $5 price). Wages carry 10% on top for payroll costs. Rent, marketing and other fixed costs are paid every week.
+6. **Costs.** Each drink costs $1.62 in ingredients (at a $5 price). Each sale also pays card fees of 2.6% plus 15 cents ($0.28 on a $5 drink). Wages carry 10% on top for payroll costs. Rent, marketing and other fixed costs are paid every week.
 7. **Luck.** Each game has a hidden "how well the concept suits this place" factor, and each week has a small random swing in demand.
 
 ### Questions for you

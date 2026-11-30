@@ -120,11 +120,15 @@ export interface ParticipantSummary {
   deferrals: number;
   reflections: number;
   explainTaps: number;
-  /** Times they opened Insights, the health explanation and the debrief, and a chart's table. */
+  /**
+   * Times they opened Insights, the health explanation and the debrief, a chart's table, and the
+   * "Where the money went" table. An export from before that table existed has none.
+   */
   insightsViews: number;
   healthSheetOpens: number;
   debriefViews: number;
   chartTableOpens: number;
+  moneyTableOpens: number;
   /** Findings that were showing at the end of at least one week of this run, by replay. */
   findingsShown: string[];
   /** Of those, the ones that were on the Insights page when they opened it. */
@@ -203,6 +207,7 @@ export function summarizeParticipant(data: RunExport): ParticipantSummary {
     healthSheetOpens: countLog(data.log, "health_sheet_opened"),
     debriefViews: countLog(data.log, "debrief_viewed"),
     chartTableOpens: countLog(data.log, "chart_table_opened"),
+    moneyTableOpens: countLog(data.log, "money_table_opened"),
     findingsShown: unique(data.weeks.flatMap((w) => findingIds(w.findings))),
     findingsSeen: unique(
       data.log
@@ -238,6 +243,7 @@ export interface GroupSummary {
   openedHealthSheet: number;
   openedDebrief: number;
   openedChartTable: number;
+  openedMoneyTable: number;
   /**
    * For each finding that showed to anyone: how many playtesters had it showing at the end of some
    * week, and how many of them had it on screen when they opened Insights. The gap between the two
@@ -287,6 +293,7 @@ export function summarizeExports(exports: RunExport[]): GroupSummary {
     openedHealthSheet: participants.filter((p) => p.healthSheetOpens > 0).length,
     openedDebrief: participants.filter((p) => p.debriefViews > 0).length,
     openedChartTable: participants.filter((p) => p.chartTableOpens > 0).length,
+    openedMoneyTable: participants.filter((p) => p.moneyTableOpens > 0).length,
     findings: unique(participants.flatMap((p) => p.findingsShown)).map((id) => ({
       id,
       shown: participants.filter((p) => p.findingsShown.includes(id)).length,
@@ -325,7 +332,7 @@ export function renderSummary(group: GroupSummary): string {
     `Time at the screen: ${num(group.meanActiveMinutes)} min on average; ${num(group.meanDecisionsPerSession)} decisions per session`,
   );
   lines.push(
-    `Screens opened (of ${group.count}): Insights ${group.openedInsights}, a chart's table ${group.openedChartTable}, the health explanation ${group.openedHealthSheet}, the debrief ${group.openedDebrief}`,
+    `Screens opened (of ${group.count}): Insights ${group.openedInsights}, a chart's table ${group.openedChartTable}, the money table ${group.openedMoneyTable}, the health explanation ${group.openedHealthSheet}, the debrief ${group.openedDebrief}`,
   );
   if (group.findings.length === 0) {
     lines.push("Findings: none was showing at the end of any week.");

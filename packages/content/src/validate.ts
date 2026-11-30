@@ -92,5 +92,22 @@ export function validateModel(model: ModelDefinition): string[] {
   if (model.params.demand.seasonality.length !== 12) {
     problems.push("params.demand.seasonality must have 12 monthly values");
   }
+  // The named fixed-cost lines are a breakdown of one number the simulation uses, so they must
+  // add up to it exactly, or the review packet and the model would disagree.
+  const lines = model.params.otherFixedLines;
+  if (lines) {
+    const total = lines.reduce((acc, line) => acc + line.cents, 0);
+    if (total !== model.params.start.otherFixed) {
+      problems.push(
+        `params.otherFixedLines add up to ${total}, but params.start.otherFixed is ${model.params.start.otherFixed}`,
+      );
+    }
+    if (new Set(lines.map((line) => line.id)).size !== lines.length) {
+      problems.push("params.otherFixedLines has a duplicate id");
+    }
+    if (lines.some((line) => !Number.isInteger(line.cents) || line.cents <= 0)) {
+      problems.push("params.otherFixedLines amounts must be positive whole cents");
+    }
+  }
   return problems;
 }

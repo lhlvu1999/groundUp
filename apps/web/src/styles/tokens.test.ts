@@ -138,6 +138,8 @@ describe("stylesheet rules", () => {
       // Added with Insights and the health explanation: found at 24px and 20px in a phone-width check.
       ".gu-hit",
       ".gu-chart__table summary",
+      // "Where the money went", folded away behind a summary.
+      ".gu-money summary",
     ];
     for (const control of controls) {
       const blocks = declarationsFor(joined, control).join("\n");

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import { coffeeShopModel } from "@groundup/content";
+import { archivedModels, coffeeShopModel } from "@groundup/content";
 import { runGame } from "@groundup/engine";
-import type { GameOutput, Policy } from "@groundup/engine";
+import type { GameOutput, ModelDefinition, Policy } from "@groundup/engine";
 import { describe, expect, it } from "vitest";
 import { headlessInitial } from "./headless";
 
@@ -15,6 +15,11 @@ import { headlessInitial } from "./headless";
  * If this test fails after an engine change, coffee output changed. Either the change was a
  * mistake, or it was deliberate: then bump ENGINE_VERSION (old runs can no longer replay),
  * say so in ENGINE_SPEC.md, and re-record with `vitest -u`.
+ *
+ * If it fails after a change to the coffee MODEL (its parameters or events) and the engine did
+ * not change, the change is deliberate and old runs are safe as long as the rules they were
+ * played under are kept: run `pnpm models:release` (it keeps the model in use, and the earlier
+ * releases stay), then re-record with `vitest -u` and say what changed in ENGINE_SPEC.md.
  */
 
 /** Picks a different option each week, so every option's effects and the trace are exercised. */
@@ -72,22 +77,43 @@ const places: { locationId: string; startingCash: number }[] = [
   { locationId: "university", startingCash: 10_000_000 },
 ];
 
-describe("coffee shop output is frozen", () => {
-  it("replays to the same hashes for every place, seed and play style", () => {
-    const hashes: Record<string, string> = {};
-    for (const place of places) {
-      for (const seed of seeds) {
-        for (const [name, policy] of Object.entries(policies)) {
-          const game = runGame({
-            initial: headlessInitial(place.locationId, place.startingCash),
-            seed,
-            model: coffeeShopModel,
-            policy,
-          });
-          hashes[`${place.locationId}/${seed}/${name}`] = hashOf(game);
-        }
+/** Plays every place, seed and play style on a model and hashes each whole run. */
+const hashesFor = (model: ModelDefinition): Record<string, string> => {
+  const hashes: Record<string, string> = {};
+  for (const place of places) {
+    for (const seed of seeds) {
+      for (const [name, policy] of Object.entries(policies)) {
+        const game = runGame({
+          initial: headlessInitial(place.locationId, place.startingCash),
+          seed,
+          model,
+          policy,
+        });
+        hashes[`${place.locationId}/${seed}/${name}`] = hashOf(game);
       }
     }
+  }
+  return hashes;
+};
+
+/**
+ * The first release of the coffee rules (before card fees and the faster serving rate), kept in
+ * the archive so a run played under them still replays. Its hashes below are the ones the model
+ * had when it was in use: if this test fails, an engine change has broken those old runs.
+ */
+const FIRST_RELEASE = "m-04919e6893218a";
+
+describe("coffee shop output is frozen", () => {
+  it("replays to the same hashes for every place, seed and play style", () => {
+    const hashes = hashesFor(coffeeShopModel);
+    expect(Object.keys(hashes)).toHaveLength(36);
+    expect(hashes).toMatchSnapshot();
+  });
+
+  it("the first release of the rules still replays to the hashes it always had", () => {
+    const kept = archivedModels().find((m) => m.hash === FIRST_RELEASE);
+    if (!kept) throw new Error(`the kept release ${FIRST_RELEASE} is missing from the archive`);
+    const hashes = hashesFor(kept.model);
     expect(Object.keys(hashes)).toHaveLength(36);
     expect(hashes).toMatchSnapshot();
   });

@@ -49,6 +49,34 @@ describe("parameters and locations", () => {
     expect(paths.filter((path) => !metaFor(coffeeShopParams, path))).toEqual([]);
   });
 
+  it("splits the other fixed costs into named lines that add up to the one number the engine uses", () => {
+    const lines = coffeeShopParams.otherFixedLines ?? [];
+    expect(lines.length).toBeGreaterThanOrEqual(5);
+    expect(lines.reduce((acc, line) => acc + line.cents, 0)).toBe(
+      coffeeShopParams.start.otherFixed,
+    );
+    for (const line of lines) expect(text(`fixedline.${line.id}`)).not.toBe(`fixedline.${line.id}`);
+    expect(validateModel(coffeeShopModel)).toEqual([]);
+  });
+
+  it("refuses lines that no longer add up, repeat an id, or are not whole positive cents", () => {
+    const broken = (otherFixedLines: { id: string; cents: number }[]) =>
+      validateModel({
+        ...coffeeShopModel,
+        params: { ...coffeeShopParams, otherFixedLines },
+      });
+    const [first, ...rest] = coffeeShopParams.otherFixedLines ?? [];
+    if (!first) throw new Error("expected lines");
+    expect(broken([{ ...first, cents: first.cents + 100 }, ...rest]).join()).toContain("add up to");
+    expect(broken([first, { ...first }, ...rest.slice(1)]).join()).toContain("duplicate id");
+    expect(broken([{ ...first, cents: 0 }, ...rest]).join()).toContain("positive whole cents");
+  });
+
+  it("charges card fees on every sale, and has no shipping or online-store costs", () => {
+    expect(coffeeShopParams.cardFees).toEqual({ rate: 0.026, fixed: 15 });
+    expect(coffeeShopParams.orderCosts).toBeUndefined();
+  });
+
   it("offers the three starting locations and three budgets from the UX spec", () => {
     expect(Object.keys(coffeeShopModel.locations).sort()).toEqual([
       "downtown",

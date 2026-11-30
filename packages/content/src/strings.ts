@@ -201,6 +201,7 @@ export const strings: Readonly<Record<string, string>> = {
   "note.profit.unit_cost": "Cost of each cup",
   "note.profit.shipping": "Shipping cost per order",
   "note.profit.order_fees": "Payment fees on each order",
+  "note.profit.card_fees": "Card fees on each sale",
   "note.profit.one_off_cost": "Cost of a one-off sale",
   "note.profit.one_off_cost_rolloff": "Last week's one-off cost not repeating",
   "note.profit.labor_headcount": "Number of staff",
@@ -225,11 +226,19 @@ export const strings: Readonly<Record<string, string>> = {
   "note.cash.stock_purchases": "Stock ordered",
   "note.cash.shipping": "Shipping",
   "note.cash.order_fees": "Payment fees",
+  "note.cash.card_fees": "Card fees",
   "note.cash.labor": "Payroll",
   "note.cash.rent": "Rent",
   "note.cash.other_fixed": "Other fixed costs",
   "note.cash.marketing": "Marketing",
   "note.cash.rounding": "Rounding",
+
+  "fixedline.utilities": "Utilities (power, water, gas)",
+  "fixedline.insurance": "Insurance",
+  "fixedline.pos_internet": "Till system and internet",
+  "fixedline.accounting_licences": "Accounting, licences and permits",
+  "fixedline.repairs_cleaning": "Repairs and cleaning supplies",
+  "fixedline.everything_else": "Everything else",
   "note.awareness.marketing": "Your marketing",
   "note.awareness.word_of_mouth": "Word of mouth",
   "note.awareness.decay": "People forget over time",
@@ -536,6 +545,14 @@ export const strings: Readonly<Record<string, string>> = {
   "concept.stock_and_cash.expert":
     "Inventory {held}; stock-outs {lost} units; order-up-to policy, lead time {lead} weeks.",
 
+  "concept.card_fees.title": "What the card company takes",
+  "concept.card_fees.beginner":
+    "When a customer pays by card, the card company keeps a small share of the sale plus a few cents. It comes off every sale, so more customers means more fees, and a higher price means a slightly bigger fee on each one. What is left has to cover your costs.",
+  "concept.card_fees.manager":
+    "Card processing is a percentage of the sale plus a flat amount per sale. It sits with the other costs of each sale, so it lowers what each sale leaves before rent and wages.",
+  "concept.card_fees.expert":
+    "Processor fee per sale = rate x price + flat fee; a variable cost inside cost of goods, so it reduces gross margin and raises break-even sales.",
+
   "concept.order_economics.title": "What is left from each order",
   "concept.order_economics.beginner":
     "When someone pays you, only part of it is yours. Materials, shipping and the payment company take a share, and some orders come back for a refund. What is left has to cover your fixed costs and your ads.",
@@ -557,6 +574,7 @@ export const noteConcepts: Readonly<Record<string, string>> = {
   "profit.unit_cost": "gross_margin",
   "profit.shipping": "order_economics",
   "profit.order_fees": "order_economics",
+  "profit.card_fees": "card_fees",
   "profit.returns": "order_economics",
   "revenue.returns": "order_economics",
   "cash.returns": "order_economics",
@@ -582,6 +600,7 @@ export const conceptIds = [
   "price_vs_demand",
   "staffing_tradeoff",
   "order_economics",
+  "card_fees",
   "stock_and_cash",
 ] as const;
 

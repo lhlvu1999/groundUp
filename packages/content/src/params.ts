@@ -59,7 +59,10 @@ export const coffeeShopParams: ModelParams = {
     seasonality: [1.04, 1.02, 1.0, 0.98, 0.97, 0.95, 0.94, 0.95, 1.0, 1.03, 1.05, 1.07],
     noiseSpread: 0.085,
   },
-  capacity: { customersPerStaffHour: 14, moraleFloor: 0.69 },
+  // 14 until the card fee went in; with the fee "always cheap" won 59% of scenarios (limit 55%)
+  // and 18% of typical bots reached the goal (30% before). 16 gives back 52% and 30%. Not from a
+  // source: it is a design adjustment, and a question for the realism reviewers.
+  capacity: { customersPerStaffHour: 16, moraleFloor: 0.69 },
   service: {
     baseWaitMinutes: 2,
     waitKnee: 0.6,
@@ -81,6 +84,19 @@ export const coffeeShopParams: ModelParams = {
   loyalty: { rate: 0.045 },
   morale: { rate: 0.2, neutral: 70, payWeight: 0.5, workloadKnee: 0.9, workloadWeight: 0.5 },
   finance: { payrollTaxRate: 0.1 },
+  // What the $750 a week of "other fixed costs" is made of. The simulation uses the total; these
+  // lines are for display and review, and `validateModel` checks that they add up to it. Only
+  // utilities, insurance and POS/internet have a published range; the rest are estimates.
+  otherFixedLines: [
+    { id: "utilities", cents: 21_000 },
+    { id: "insurance", cents: 8_000 },
+    { id: "pos_internet", cents: 6_000 },
+    { id: "accounting_licences", cents: 7_000 },
+    { id: "repairs_cleaning", cents: 14_000 },
+    { id: "everything_else", cents: 19_000 },
+  ],
+  // Card fees, paid on every sale (a share of the price plus a flat amount).
+  cardFees: { rate: 0.026, fixed: 15 },
   events: { maxNewPerPeriod: 2, maxActive: 5 },
   meta: {
     runLengthWeeks: {
@@ -118,6 +134,23 @@ export const coffeeShopParams: ModelParams = {
       note: "Employer payroll costs on top of wages",
     },
     finance: estimate("Payroll cost multiplier"),
+    otherFixedLines: estimate(
+      "The $750 a week split into named lines. Utilities ($910 a month), insurance ($347) and POS plus internet ($260) sit inside published ranges ($500 to $2,500; $200 to $500; $100 to $500 for technology), all from vendor blogs; the other three lines have no source",
+    ),
+    "otherFixedLines.everything_else": estimate(
+      "The least supported line: it is what is left of the $750 after the named ones. Ask owners what belongs here, or whether the total is too high",
+    ),
+    cardFees: estimate("Card fees on each sale"),
+    "cardFees.rate": {
+      source: "benchmark",
+      confidence: "medium",
+      note: "2.6% of the sale: Square's listed in-person rate in 2026 (Stripe Terminal lists 2.7%, Toast 2.49% to 3.09%). Treats every sale as a card sale",
+    },
+    "cardFees.fixed": {
+      source: "benchmark",
+      confidence: "medium",
+      note: "15 cents per card sale: Square's listed in-person rate (sources disagree on Stripe: 5 to 10 cents). On a $5 drink the fee is about 28 cents, 5.6% of the price",
+    },
     events: estimate("Event pacing limits"),
   },
 };

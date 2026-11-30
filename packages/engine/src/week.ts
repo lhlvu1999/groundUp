@@ -155,7 +155,9 @@ export function computeWeek(
         (loc.paymentFeeRate ?? p.orderCosts.paymentFeeRate) * s.price +
           (loc.paymentFeeFixed ?? p.orderCosts.paymentFeeFixed),
       )
-    : 0;
+    : p.cardFees
+      ? Math.round(p.cardFees.rate * s.price + p.cardFees.fixed)
+      : 0;
   // What the items sold cost. With stock it is the average cost of what is on the shelf, so a
   // supplier's new price reaches profit only as the old stock is used up.
   const productCogs = inv
@@ -247,7 +249,10 @@ export function computeWeek(
     -customers * shippingUnit,
     state.provenance.shippingCost ?? MODEL("shipping"),
   );
-  addLine("order_fees", -customers * feeUnit, state.provenance.price ?? MODEL("order_fees"));
+  // The line is "card_fees" for a counter business and "order_fees" for an online one, so each
+  // shows its own words.
+  const feeLine = p.orderCosts ? "order_fees" : "card_fees";
+  addLine(feeLine, -customers * feeUnit, state.provenance.price ?? MODEL(feeLine));
   addLine("labor", -labor, state.provenance.employees ?? MODEL("labor"));
   addLine("rent", -s.rent, MODEL("rent"));
   addLine("other_fixed", -s.otherFixed, MODEL("other_fixed"));
@@ -371,7 +376,7 @@ export function computeWeek(
     price: s.price,
     unitCost,
     // These keys exist only for models that use them, so other models' output is unchanged.
-    ...(p.orderCosts ? { shippingUnit, feeUnit } : {}),
+    ...(p.orderCosts ? { shippingUnit, feeUnit } : p.cardFees ? { feeUnit } : {}),
     ...(p.returns ? { returnedOrders, refunds } : {}),
     ...(inv
       ? {

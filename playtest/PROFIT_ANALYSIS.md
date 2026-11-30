@@ -1,5 +1,7 @@
 # Profit Analysis: Can a Player Turn a Profit in 12 Weeks?
 
+> **Dated note, 2026-11-30:** the numbers below were measured on the first release of the coffee rules, before card fees and the change from 14 to 16 customers per staff hour (see "Money detail" in `STAGE0_PLAN.md`). A customer now adds $3.10, not $3.38 ($5.00 less $1.62 ingredients and 28 cents of card fees). The conclusion stands; `pnpm --filter @groundup/balance balance:profit` gives the current figures.
+
 Question: in every run so far (mine, the synthetic testers', the balance bots') the business is still losing money at week 12, and the goal on screen is "$10,000 a month in profit". Is that a problem with how people play, or with the model?
 
 **Answer: the model.** Even a player who knows the luck in advance and tries every option of every decision never gets near the goal. Decisions cannot fix it.

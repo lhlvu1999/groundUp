@@ -206,8 +206,15 @@ export interface ModelParams {
   };
   finance: { payrollTaxRate: number };
   /**
-   * Optional: costs paid on every order (an online store). Absent for the coffee shop, whose
-   * output must not change (ONLINE_STORE_PLAN.md, rule zero). When present, `unitCost` is the
+   * Optional: what `start.otherFixed` is made of (utilities, insurance and so on), for display and
+   * for the realism review. It does not change the simulation, which uses `otherFixed` as one
+   * number; the lines must add up to `start.otherFixed` (`validateModel` checks). Each line's
+   * label is the content text `fixedline.<id>`.
+   */
+  otherFixedLines?: readonly { id: string; cents: Cents }[];
+  /**
+   * Optional: costs paid on every order (an online store). Absent for the coffee shop, which has
+   * `cardFees` instead (and, in releases before that, nothing). When present, `unitCost` is the
    * product cost plus shipping plus the payment fee, so cost of goods includes them.
    */
   orderCosts?: {
@@ -217,6 +224,19 @@ export interface ModelParams {
     paymentFeeFixed: Cents;
     /** Starting shipping cost per order paid by the seller (a lever: events can change it). */
     shippingPerOrder: Cents;
+  };
+  /**
+   * Optional: card fees on every sale (a coffee shop). The same arithmetic as the payment fee in
+   * `orderCosts` (a share of the price plus a flat amount), but with no shipping and none of the
+   * online-store wording, so a counter business shows only what it has. Ignored when the model
+   * has `orderCosts`. Absent in models released before it existed, which keeps their output exactly
+   * as it was (they stay replayable from the kept releases). When present, `unitCost` includes it.
+   */
+  cardFees?: {
+    /** Share of the sale price taken by the card processor, e.g. 0.026. */
+    rate: number;
+    /** Flat fee per sale. */
+    fixed: Cents;
   };
   /**
    * Optional: some orders come back. The refund comes out of revenue; the product is not
@@ -471,7 +491,7 @@ export interface LastWeek {
   unitCost: Cents;
   /** Shipping part of `unitCost`. Set only when the model has `orderCosts`. */
   shippingUnit?: Cents;
-  /** Payment-fee part of `unitCost`. Set only when the model has `orderCosts`. */
+  /** Payment-fee part of `unitCost`. Set only when the model has `orderCosts` or `cardFees`. */
   feeUnit?: Cents;
   /** Items on hand at the end of the week, after sales and before what is on order arrives. Set only with `inventory`. */
   stockUnits?: number;

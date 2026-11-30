@@ -8,6 +8,13 @@ const full = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+const exact = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
 function withSign(text: string, value: number, signed: boolean): string {
   if (!signed) return text;
   if (value > 0) return `+${text}`;
@@ -53,4 +60,15 @@ export function formatSigned(value: number, digits = 1): string {
 export function formatMoneyPrecise(cents: number): string {
   const body = `$${(Math.abs(cents) / 100).toFixed(2)}`;
   return cents < 0 ? `${MINUS}${body}` : body;
+}
+
+/**
+ * Money to the cent with thousands separators: "$1,320.50". For a table whose lines must add up
+ * to its total on screen, where rounding each line to whole dollars would make them disagree.
+ */
+export function formatMoneyExact(cents: number, options: { signed?: boolean } = {}): string {
+  const dollars = cents / 100;
+  const body = exact.format(Math.abs(dollars));
+  if (options.signed) return withSign(body, dollars, true);
+  return dollars < 0 ? `${MINUS}${body}` : body;
 }

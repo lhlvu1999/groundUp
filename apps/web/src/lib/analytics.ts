@@ -29,6 +29,7 @@ export type TrackName =
   | "insights_viewed"
   | "chart_table_opened"
   | "health_sheet_opened"
+  | "money_table_opened"
   | "debrief_viewed";
 
 export interface LogEntry {

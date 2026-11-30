@@ -205,12 +205,13 @@ function profitEffect(prev: SimState, cur: SimState, ctx: EffectContext): Effect
     -c1 * (curShip - prevShip),
     "profit.shipping",
   );
-  // The payment fee is a share of the price, so a price change moves it.
+  // The payment fee is a share of the price, so a price change moves it. A model with card fees
+  // and no shipping (`shippingUnit` unset) is a counter business, and says "card fees".
   addDriver(
     drivers,
     cur.provenance.price ?? STATE("price"),
     -c1 * (curFee - prevFee),
-    "profit.order_fees",
+    curLast.shippingUnit === undefined ? "profit.card_fees" : "profit.order_fees",
   );
   oneOffDrivers(
     drivers,

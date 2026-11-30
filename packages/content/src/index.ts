@@ -17,7 +17,7 @@ import { viralReview } from "./events/viralReview";
 import { locations } from "./locations";
 import { coffeeShopParams } from "./params";
 
-export const CONTENT_VERSION = "0.4.0";
+export const CONTENT_VERSION = "0.5.0";
 
 export { coffeeShopParams, metaFor } from "./params";
 export { locations } from "./locations";

@@ -54,6 +54,20 @@ Model figures are for the default coffee shop (price $5.00, ingredient cost $1.6
 
 Both A and B alter what playtesters see, so decide **before** the 8 to 10 playtests.
 
+## Card fees and the parts of fixed costs (added 2026-11-30)
+
+Searched for the money detail added to the model (card fees, and the named lines of "other fixed costs"). Same warning as above: search summaries of vendor and financial-model sites, so questions for the reviewers, not calibration.
+
+| Item | Model | Sources | Verdict |
+| --- | --- | --- | --- |
+| Card fee | 2.6% of the sale plus 15 cents on every sale (28 cents, 5.6%, on a $5 drink) | Square in person: 2.6% plus 15 cents (2.5% and 2.4% on its paid tiers). Stripe Terminal: 2.7% plus 5 cents (sources disagree: 5 or 10). Toast: 2.49% to 3.09% plus 15 cents | Matches Square, the usual small-café baseline. Treats every sale as a card sale, which overstates it for a shop with cash customers (no source found for the cash share) |
+| Utilities | $210 a week, about $910 a month | $500 to $2,500 a month (espresso bar $500 to $800) | Inside the range |
+| Insurance | $80 a week, about $347 a month | $200 to $500 a month (another source: $2,000 to $5,000 a year) | Inside the range |
+| Till system and internet | $60 a week, about $260 a month | POS software $50 to $200 a month; technology including internet $100 to $500 | Inside the range |
+| Accounting, licences and permits ($70), repairs and cleaning ($140), everything else ($190) | $400 a week together | Nothing usable found | **No source.** "Everything else" is the least supported figure: it is what is left of the $750 |
+
+Sources: [Square, Stripe and Toast in-person rates compared (NerdWallet)](https://www.nerdwallet.com/business/software/learn/stripe-vs-square), [2026 card processing rates (Ueni)](https://ueni.com/blog/how-to-accept-card-payments-small-business/), [Square card processing explained (TechnologyAdvice)](https://technologyadvice.com/retail/square-credit-card-processing/), [coffee shop monthly expenses (DoJo Business)](https://dojobusiness.com/blogs/news/coffee-shop-monthly-expenses), [coffee shop running costs (Financial Models Lab)](https://financialmodelslab.com/blogs/operating-costs/coffee-shop), [cost to open a coffee shop (Toast)](https://pos.toasttab.com/blog/on-the-line/how-much-does-it-cost-to-open-a-coffee-shop).
+
 ## Better sources to get next
 
 - The 3 to 5 experienced owners (they are the real calibration: ask for month-by-month sales and costs for their first year, in rough percentages).

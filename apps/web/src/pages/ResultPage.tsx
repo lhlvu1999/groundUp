@@ -3,6 +3,7 @@ import type { ConceptId } from "@groundup/content";
 import type { AppliedDecision, Effect, StepResult } from "@groundup/engine";
 import { ConceptSheet } from "../components/ConceptSheet";
 import { CauseBreakdown } from "../components/learning/CauseBreakdown";
+import { MoneyTable } from "../components/learning/MoneyTable";
 import { ReflectChips } from "../components/learning/ReflectChips";
 import { PageHeader } from "../components/shell/AppShell";
 import { ButtonLink } from "../components/ui/ButtonLink";
@@ -13,6 +14,7 @@ import { track } from "../lib/analytics";
 import { formatMoney, formatPercent, formatSigned } from "../lib/format";
 import { useRun } from "../lib/GameContext";
 import { VERDICT_TEXT, decisionContribution, judgePrediction } from "../lib/judge";
+import { moneyTable } from "../lib/moneyTable";
 import { eventText, findDefinition, optionTitle } from "../lib/present";
 import { href } from "../lib/routes";
 import { driverRows, summarizeEffect } from "../lib/traceAdapter";
@@ -157,6 +159,18 @@ export function ResultPage() {
           ) : null}
         </div>
       </section>
+
+      {result.state.last ? (
+        <section aria-labelledby="money" className="gu-stack gu-stack--tight">
+          <h2 id="money" className="type-h2">
+            Where the money went
+          </h2>
+          <MoneyTable
+            data={moneyTable(result.state.last, view.model.params, view.profile)}
+            onOpen={() => track("money_table_opened")}
+          />
+        </section>
+      ) : null}
 
       <section aria-labelledby="why" className="gu-stack gu-stack--tight">
         <h2 id="why" className="type-h2">
