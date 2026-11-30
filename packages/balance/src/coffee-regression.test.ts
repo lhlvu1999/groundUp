@@ -32,15 +32,29 @@ const rotatingPolicy =
 /** Defers everything until it expires into its default option. */
 const deferPolicy: Policy = () => [];
 
+/**
+ * Whole numbers (cents, counts) are compared exactly. Fractions are rounded to 9 significant
+ * digits first. The causal trace uses Math.log, and Node returns a slightly different last digit
+ * for it on macOS than on Linux (about 1e-16 apart). That never changes a whole number the engine
+ * produces (cash, customers, revenue and profit are what the server's replay check compares), but
+ * without this a snapshot recorded on a Mac fails in CI on Linux. 9 digits is far finer than any
+ * real change to a rule or a parameter.
+ */
+const settle = (_key: string, value: unknown): unknown =>
+  typeof value === "number" && !Number.isInteger(value) ? Number(value.toPrecision(9)) : value;
+
 const hashOf = (game: GameOutput): string =>
   createHash("sha256")
     .update(
-      JSON.stringify({
-        record: game.record,
-        initialState: game.initialState,
-        results: game.results,
-        finalState: game.finalState,
-      }),
+      JSON.stringify(
+        {
+          record: game.record,
+          initialState: game.initialState,
+          results: game.results,
+          finalState: game.finalState,
+        },
+        settle,
+      ),
     )
     .digest("hex")
     .slice(0, 16);
