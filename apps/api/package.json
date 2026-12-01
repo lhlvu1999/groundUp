@@ -19,10 +19,10 @@
     "@groundup/content": "workspace:*",
     "@groundup/engine": "workspace:*",
     "@groundup/metrics": "workspace:*",
-    "@hono/node-server": "^1.13.7",
+    "@hono/node-server": "^2.1.11",
     "hono": "^4.6.12",
     "pg": "^8.13.1",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.2.14",

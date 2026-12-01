@@ -56,7 +56,7 @@ const logEntrySchema = z.object({
   session: z.string().max(80).optional(),
   run: z.string().max(60).optional(),
   data: z
-    .record(z.unknown())
+    .record(z.string(), z.unknown())
     .refine((d) => JSON.stringify(d).length <= 500, "data is too large")
     .optional(),
 });

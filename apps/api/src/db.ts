@@ -1,3 +1,5 @@
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 import pg from "pg";
 
 /**
@@ -68,6 +70,9 @@ export function pgDb(connectionString: string): Db {
 /** In-memory by default; pass a folder to keep the data between runs. */
 export async function pgliteDb(dataDir?: string): Promise<Db> {
   const { PGlite } = await import("@electric-sql/pglite");
+  // PGlite creates the last folder only, so a fresh checkout (where `apps/api/.data` does not
+  // exist yet, because git ignores it) would fail on first start without this.
+  if (dataDir) mkdirSync(dirname(dataDir), { recursive: true });
   const lite = dataDir ? new PGlite(dataDir) : new PGlite();
   await lite.waitReady;
   const wrap = (q: Pick<typeof lite, "query">): Queryable => ({
